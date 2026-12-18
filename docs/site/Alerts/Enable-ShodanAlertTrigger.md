@@ -22,6 +22,7 @@ Enables one or more triggers on a network alert
 
 ```
 Enable-ShodanAlertTrigger [-Id] <string> [-Trigger] <string[]> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Deletes a network alert
 ### __AllParameterSets
 
 ```
-Remove-ShodanAlert [-Id] <string> [-WhatIf] [-Confirm]
+Remove-ShodanAlert [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

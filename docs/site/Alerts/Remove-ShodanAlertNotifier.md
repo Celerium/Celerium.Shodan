@@ -22,6 +22,7 @@ Removes a notifier from a network alert
 
 ```
 Remove-ShodanAlertNotifier [-Id] <string> [-NotifierId] <string> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

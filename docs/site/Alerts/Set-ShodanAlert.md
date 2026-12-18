@@ -21,7 +21,7 @@ Changes the monitored IP addresses of a network alert
 ### __AllParameterSets
 
 ```
-Set-ShodanAlert [-Id] <string> [-IPAddress] <string[]> [-WhatIf] [-Confirm]
+Set-ShodanAlert [-Id] <string> [-IPAddress] <string[]> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

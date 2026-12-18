@@ -21,7 +21,7 @@ Gets the quick host information of an IP address from Shodan InternetDB
 ### Index (Default)
 
 ```
-Get-ShodanInternetDBHost [-IPAddress] <string>
+Get-ShodanInternetDBHost [-IPAddress] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

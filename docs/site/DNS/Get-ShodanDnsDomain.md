@@ -21,7 +21,7 @@ Gets all the subdomains and other DNS entries of a domain
 ### Index (Default)
 
 ```
-Get-ShodanDnsDomain [-Domain] <string>
+Get-ShodanDnsDomain [-Domain] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

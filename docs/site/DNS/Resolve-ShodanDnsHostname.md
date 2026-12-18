@@ -21,7 +21,7 @@ Looks up the IP addresses of hostnames
 ### Index (Default)
 
 ```
-Resolve-ShodanDnsHostname [-Hostname] <string[]>
+Resolve-ShodanDnsHostname [-Hostname] <string[]> [<CommonParameters>]
 ```
 
 ## ALIASES

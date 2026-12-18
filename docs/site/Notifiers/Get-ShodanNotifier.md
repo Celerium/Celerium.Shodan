@@ -21,13 +21,13 @@ Gets the notifiers of the account
 ### List (Default)
 
 ```
-Get-ShodanNotifier
+Get-ShodanNotifier [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-ShodanNotifier [-Id] <string>
+Get-ShodanNotifier [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

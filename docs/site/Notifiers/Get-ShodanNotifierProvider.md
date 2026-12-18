@@ -21,7 +21,7 @@ Gets the notifier providers that are available
 ### __AllParameterSets
 
 ```
-Get-ShodanNotifierProvider
+Get-ShodanNotifierProvider [<CommonParameters>]
 ```
 
 ## ALIASES

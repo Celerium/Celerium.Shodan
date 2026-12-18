@@ -21,7 +21,7 @@ Adds a Shodan user to the organization
 ### Add (Default)
 
 ```
-Add-ShodanOrganizationMember [-User] <string> [-Notify] [-WhatIf] [-Confirm]
+Add-ShodanOrganizationMember [-User] <string> [-Notify] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,6 +22,7 @@ Imports the Shodan base URIs, API key, & JSON configuration information to the c
 
 ```
 Import-ShodanModuleSettings [[-ShodanConfigPath] <string>] [[-ShodanConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

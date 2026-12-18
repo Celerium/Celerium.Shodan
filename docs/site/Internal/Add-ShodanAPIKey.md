@@ -21,13 +21,13 @@ Sets the API key used to authenticate all API calls
 ### AsPlainText (Default)
 
 ```
-Add-ShodanAPIKey [[-ApiKey] <string>]
+Add-ShodanAPIKey [[-ApiKey] <string>] [<CommonParameters>]
 ```
 
 ### AsSecureString
 
 ```
-Add-ShodanAPIKey -ApiKeySecureString <securestring>
+Add-ShodanAPIKey -ApiKeySecureString <securestring> [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Searches Shodan and returns only the number of matching results
 ### Index (Default)
 
 ```
-Get-ShodanHostCount [-Query] <string> [-Facets <string[]>]
+Get-ShodanHostCount [-Query] <string> [-Facets <string[]>] [<CommonParameters>]
 ```
 
 ## ALIASES

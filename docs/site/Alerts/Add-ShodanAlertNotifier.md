@@ -22,6 +22,7 @@ Adds a notifier to a network alert
 
 ```
 Add-ShodanAlertNotifier [-Id] <string> [-NotifierId] <string> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Searches Shodan using the same query syntax as the website
 ### Index (Default)
 
 ```
-Search-ShodanHost [-Query] <string> [-Facets <string[]>] [-Page <int>]
+Search-ShodanHost [-Query] <string> [-Facets <string[]>] [-Page <int>] [<CommonParameters>]
 ```
 
 ## ALIASES

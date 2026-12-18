@@ -21,7 +21,7 @@ Gets the Shodan API key
 ### Index (Default)
 
 ```
-Get-ShodanAPIKey [-AsPlainText]
+Get-ShodanAPIKey [-AsPlainText] [<CommonParameters>]
 ```
 
 ## ALIASES

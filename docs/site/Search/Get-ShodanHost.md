@@ -21,7 +21,7 @@ Gets all services that have been found on a host IP address
 ### Index (Default)
 
 ```
-Get-ShodanHost [-IPAddress] <string> [-History] [-Minify]
+Get-ShodanHost [-IPAddress] <string> [-History] [-Minify] [<CommonParameters>]
 ```
 
 ## ALIASES

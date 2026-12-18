@@ -21,13 +21,13 @@ Requests Shodan to crawl an IP address or network range
 ### ByIPAddress (Default)
 
 ```
-New-ShodanScan [-IPAddress] <string[]> [-WhatIf] [-Confirm]
+New-ShodanScan [-IPAddress] <string[]> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ### ByService
 
 ```
-New-ShodanScan -Service <hashtable> [-WhatIf] [-Confirm]
+New-ShodanScan -Service <hashtable> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

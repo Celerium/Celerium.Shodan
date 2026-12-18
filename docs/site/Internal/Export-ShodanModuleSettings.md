@@ -22,6 +22,7 @@ Exports the Shodan base URIs, API key, & JSON configuration information to file
 
 ```
 Export-ShodanModuleSettings [[-ShodanConfigPath] <string>] [[-ShodanConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

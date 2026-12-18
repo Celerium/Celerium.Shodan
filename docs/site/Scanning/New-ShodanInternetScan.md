@@ -21,7 +21,7 @@ Requests Shodan to crawl the Internet for a specific port and protocol
 ### Create (Default)
 
 ```
-New-ShodanInternetScan [-Port] <int> [-Protocol] <string> [-WhatIf] [-Confirm]
+New-ShodanInternetScan [-Port] <int> [-Protocol] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

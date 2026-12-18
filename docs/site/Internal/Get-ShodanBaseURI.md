@@ -21,7 +21,7 @@ Shows the base URI of the Shodan REST API or the Shodan InternetDB API
 ### Index (Default)
 
 ```
-Get-ShodanBaseURI [[-Api] <string>]
+Get-ShodanBaseURI [[-Api] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

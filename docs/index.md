@@ -18,8 +18,9 @@ nav_order: 1
 [![CI][CI-shield]][CI-url]
 [![GitHub_Pages][GitHub_Pages-shield]][GitHub_Pages-url]
 
-[![GitHub_Release][GitHub_Release-shield]][GitHub_Release-url]
-[![PowerShell][PowerShell-shield]][PowerShell-url]
+[![PoshGallery_Version][PoshGallery_Version-shield]][PoshGallery_Version-url]
+[![PoshGallery_Platforms][PoshGallery_Platforms-shield]][PoshGallery_Platforms-url]
+[![PoshGallery_Downloads][PoshGallery_Downloads-shield]][PoshGallery_Downloads-url]
 [![codeSize][codeSize-shield]][codeSize-url]
 
 [![Contributors][contributors-shield]][contributors-url]
@@ -39,7 +40,7 @@ nav_order: 1
   </a>
 
   <p align="center">
-    <a href="https://github.com/Celerium/Celerium.Shodan/releases" target="_blank">Releases</a>
+    <a href="https://www.powershellgallery.com/packages/Celerium.Shodan" target="_blank">PowerShell Gallery</a>
     ·
     <a href="https://github.com/Celerium/Celerium.Shodan/issues/new/choose" target="_blank">Report Bug</a>
     ·
@@ -57,7 +58,7 @@ Whether you use this project, have learned something from it, or just like it, p
 
 ## About The Project
 
-The [Celerium.Shodan](https://github.com/Celerium/Celerium.Shodan) PowerShell wrapper offers a way to search & query [Shodan](https://www.shodan.io), the search engine for internet-connected devices, and (with safeguards) to manage the alerts, notifiers, scans, & organization of a Shodan account. This module serves to abstract away the details of interacting with Shodan's API endpoints in such a way that is consistent with PowerShell nomenclature. This gives system administrators, security teams, and PowerShell developers a convenient and familiar way of using Shodan to create exposure reports, automation, and integrations.
+The [Celerium.Shodan](https://github.com/Celerium/Celerium.Shodan) PowerShell wrapper offers a way to search & query [Shodan](https://www.shodan.io), the search engine for internet-connected devices, and to manage the alerts, notifiers, scans, & organization of a Shodan account. This module serves to abstract away the details of interacting with Shodan's API endpoints in such a way that is consistent with PowerShell nomenclature. This gives system administrators, security teams, and PowerShell developers a convenient and familiar way of using Shodan to create exposure reports, automation, and integrations.
 
 The module wraps two Shodan APIs:
 
@@ -112,22 +113,15 @@ Remove-ShodanAlert -Id 'your-alert-id' -WhatIf
 
 ## Install
 
-The module is published as a NuGet package to the GitHub Packages feed of the [Celerium](https://github.com/Celerium) organization & as a ZIP file on the [releases](https://github.com/Celerium/Celerium.Shodan/releases) page. It requires [Microsoft.PowerShell.PSResourceGet](https://learn.microsoft.com/powershell/gallery/powershellget/overview) (included with PowerShell 7.4+, for Windows PowerShell 5.1 run `Install-Module -Name Microsoft.PowerShell.PSResourceGet`).
-
-### GitHub Packages
-
-GitHub Packages needs authentication to download packages, even from public repositories. Create a GitHub personal access token (classic) with the `read:packages` scope & use it as the password of a credential:
+This module can be installed directly from the [PowerShell Gallery](https://www.powershellgallery.com/packages/Celerium.Shodan) with the following command:
 
 ```posh
-# The user name is your GitHub user name, the password is the personal access token
-$Credential = Get-Credential
-
-Register-PSResourceRepository -Name Celerium -Uri 'https://nuget.pkg.github.com/Celerium/index.json' -Trusted
-
-Install-PSResource -Name Celerium.Shodan -Repository Celerium -Credential $Credential
+Install-Module -Name Celerium.Shodan
 ```
 
 ### Offline install from the release ZIP
+
+Every [release](https://github.com/Celerium/Celerium.Shodan/releases) also has a ZIP file & a NuGet package attached for computers that cannot reach the PowerShell Gallery.
 
 1. Download `Celerium.Shodan-<version>.zip` from the [releases](https://github.com/Celerium/Celerium.Shodan/releases) page
 2. Extract the `Celerium.Shodan` folder into a folder that is listed in `$env:PSModulePath`, so the manifest ends up at `<PSModulePath folder>\Celerium.Shodan\Celerium.Shodan.psd1`
@@ -264,7 +258,7 @@ The module is built from the files in this repository with the scripts in the [b
 |Invoke-ModuleBuild.ps1            |Builds the module into `build/Celerium.Shodan/<version>`                                          |
 |Invoke-PesterTests.ps1            |Runs the Pester tests against the source or built module                                          |
 |Invoke-HelpContent.ps1            |Regenerates the GitHub pages documentation in `docs`                                              |
-|Publish-CeleriumModule.ps1        |Packages the built module as a ZIP file & a NuGet package & publishes the package                 |
+|Publish-CeleriumModule.ps1        |Packages the built module as a ZIP file & a NuGet package & publishes it to the PowerShell Gallery|
 
 ```posh
 ./build/Install-Prerequisites.ps1
@@ -280,18 +274,6 @@ To support a newer version of the API, run `./build/Compare-ShodanSpec.ps1` to s
 $env:SHODAN_API_KEY = 'your-api-key'
 ./build/Invoke-PesterTests.ps1 -Version 1.0.0 -BuildTarget built -IncludeTag Live -ExcludeTag Online
 ```
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
-
-## Roadmap
-
-- [x] Shodan REST API & Shodan InternetDB API support
-- [x] Write functions with `-WhatIf` & confirmation
-- [ ] Support new Shodan API endpoints when they are published (use `./build/Compare-ShodanSpec.ps1` to detect them)
-
-See the [open issues](https://github.com/Celerium/Celerium.Shodan/issues) for a full list of proposed features (and known issues).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -328,11 +310,14 @@ Distributed under the MIT license. See [LICENSE](https://github.com/Celerium/Cel
 [GitHub_License-shield]:            https://img.shields.io/github/license/celerium/Celerium.Shodan?style=for-the-badge
 [GitHub_License-url]:               https://github.com/Celerium/Celerium.Shodan/blob/main/LICENSE
 
-[GitHub_Release-shield]:            https://img.shields.io/github/v/release/Celerium/Celerium.Shodan?include_prereleases&style=for-the-badge&label=Release
-[GitHub_Release-url]:               https://github.com/Celerium/Celerium.Shodan/releases
+[PoshGallery_Version-shield]:       https://img.shields.io/powershellgallery/v/Celerium.Shodan?include_prereleases&style=for-the-badge
+[PoshGallery_Version-url]:          https://www.powershellgallery.com/packages/Celerium.Shodan
 
-[PowerShell-shield]:                https://img.shields.io/badge/PowerShell-5.1%20%7C%207%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white
-[PowerShell-url]:                   https://github.com/Celerium/Celerium.Shodan/blob/main/.github/workflows/ci.yml
+[PoshGallery_Platforms-shield]:     https://img.shields.io/powershellgallery/p/Celerium.Shodan?style=for-the-badge
+[PoshGallery_Platforms-url]:        https://www.powershellgallery.com/packages/Celerium.Shodan
+
+[PoshGallery_Downloads-shield]:     https://img.shields.io/powershellgallery/dt/Celerium.Shodan?style=for-the-badge
+[PoshGallery_Downloads-url]:        https://www.powershellgallery.com/packages/Celerium.Shodan
 
 [codeSize-shield]:                  https://img.shields.io/github/repo-size/celerium/Celerium.Shodan?style=for-the-badge
 [codeSize-url]:                     https://github.com/Celerium/Celerium.Shodan

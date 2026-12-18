@@ -22,7 +22,7 @@ Gets the query string parameters from a public function
 
 ```
 Get-ShodanUriParameter [-BoundParameter] <hashtable> [[-Exclude] <string[]>]
- [[-NameMap] <hashtable>]
+ [[-NameMap] <hashtable>] [<CommonParameters>]
 ```
 
 ## ALIASES

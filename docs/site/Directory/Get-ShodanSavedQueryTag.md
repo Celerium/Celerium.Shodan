@@ -21,7 +21,7 @@ Gets the most popular tags of the saved search queries
 ### Index (Default)
 
 ```
-Get-ShodanSavedQueryTag
+Get-ShodanSavedQueryTag [<CommonParameters>]
 ```
 
 ## ALIASES

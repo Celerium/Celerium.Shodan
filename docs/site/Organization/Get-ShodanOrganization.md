@@ -21,7 +21,7 @@ Gets general information about the Shodan organization
 ### Index (Default)
 
 ```
-Get-ShodanOrganization
+Get-ShodanOrganization [<CommonParameters>]
 ```
 
 ## ALIASES

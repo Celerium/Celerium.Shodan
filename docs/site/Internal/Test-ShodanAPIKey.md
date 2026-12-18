@@ -21,7 +21,7 @@ Tests the Shodan API key
 ### Test (Default)
 
 ```
-Test-ShodanAPIKey [[-BaseUri] <string>]
+Test-ShodanAPIKey [[-BaseUri] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

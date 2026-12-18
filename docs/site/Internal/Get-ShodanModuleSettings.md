@@ -22,7 +22,7 @@ Gets the saved Shodan configuration settings
 
 ```
 Get-ShodanModuleSettings [[-ShodanConfigPath] <string>] [[-ShodanConfigFile] <string>]
- [-OpenConfigFile]
+ [-OpenConfigFile] [<CommonParameters>]
 ```
 
 ## ALIASES

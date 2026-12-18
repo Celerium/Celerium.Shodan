@@ -21,7 +21,7 @@ Gets your current IP address as seen from the Internet
 ### Index (Default)
 
 ```
-Get-ShodanMyIPAddress
+Get-ShodanMyIPAddress [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Breaks a search query into tokens
 ### Index (Default)
 
 ```
-Get-ShodanSearchToken [-Query] <string>
+Get-ShodanSearchToken [-Query] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

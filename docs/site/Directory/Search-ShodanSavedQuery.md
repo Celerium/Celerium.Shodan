@@ -21,7 +21,7 @@ Searches the directory of search queries that users have saved in Shodan
 ### Index (Default)
 
 ```
-Search-ShodanSavedQuery [-Query] <string>
+Search-ShodanSavedQuery [-Query] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

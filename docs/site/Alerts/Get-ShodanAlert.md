@@ -21,13 +21,13 @@ Gets the network alerts of the account
 ### List (Default)
 
 ```
-Get-ShodanAlert
+Get-ShodanAlert [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-ShodanAlert [-Id] <string>
+Get-ShodanAlert [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

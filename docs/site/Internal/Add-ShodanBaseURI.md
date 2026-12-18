@@ -21,7 +21,7 @@ Sets the base URI for the Shodan REST API or the Shodan InternetDB API
 ### Set (Default)
 
 ```
-Add-ShodanBaseURI [[-BaseURI] <string>] [-Api <string>]
+Add-ShodanBaseURI [[-BaseURI] <string>] [-Api <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

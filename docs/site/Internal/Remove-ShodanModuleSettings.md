@@ -22,6 +22,7 @@ Removes the stored Shodan configuration folder
 
 ```
 Remove-ShodanModuleSettings [[-ShodanConfigPath] <string>] [-AndVariables] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Gets the search queries that users have saved in Shodan
 ### Index (Default)
 
 ```
-Get-ShodanSavedQuery
+Get-ShodanSavedQuery [<CommonParameters>]
 ```
 
 ## ALIASES

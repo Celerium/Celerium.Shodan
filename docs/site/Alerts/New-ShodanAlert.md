@@ -22,6 +22,7 @@ Creates a network alert to monitor a network range
 
 ```
 New-ShodanAlert [-Name] <string> [-IPAddress] <string[]> [-Expires <int>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

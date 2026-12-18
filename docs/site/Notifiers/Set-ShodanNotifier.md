@@ -21,7 +21,7 @@ Changes the arguments of a notifier
 ### __AllParameterSets
 
 ```
-Set-ShodanNotifier [-Id] <string> [-To] <string> [-WhatIf] [-Confirm]
+Set-ShodanNotifier [-Id] <string> [-To] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,6 +22,7 @@ Disables one or more triggers on a network alert
 
 ```
 Disable-ShodanAlertTrigger [-Id] <string> [-Trigger] <string[]> [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

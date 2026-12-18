@@ -22,6 +22,7 @@ Creates a notifier
 
 ```
 New-ShodanNotifier [-Provider] <string> [-Description <string>] [-To <string>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Gets all the search facets that can be used when searching
 ### Index (Default)
 
 ```
-Get-ShodanSearchFacet
+Get-ShodanSearchFacet [<CommonParameters>]
 ```
 
 ## ALIASES

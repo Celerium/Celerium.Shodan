@@ -21,7 +21,7 @@ Gets all the search filters that can be used when searching
 ### Index (Default)
 
 ```
-Get-ShodanSearchFilter
+Get-ShodanSearchFilter [<CommonParameters>]
 ```
 
 ## ALIASES

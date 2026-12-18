@@ -21,13 +21,13 @@ Gets the on-demand scans that were created or the status of a scan
 ### List (Default)
 
 ```
-Get-ShodanScan
+Get-ShodanScan [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-ShodanScan [-Id] <string>
+Get-ShodanScan [-Id] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

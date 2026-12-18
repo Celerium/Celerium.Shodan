@@ -21,7 +21,7 @@ Gets the triggers that are available for network alerts
 ### __AllParameterSets
 
 ```
-Get-ShodanAlertTrigger
+Get-ShodanAlertTrigger [<CommonParameters>]
 ```
 
 ## ALIASES

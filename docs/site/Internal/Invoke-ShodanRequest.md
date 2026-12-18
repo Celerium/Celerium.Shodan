@@ -22,7 +22,7 @@ Makes an API request to the Shodan REST API or the Shodan InternetDB API
 
 ```
 Invoke-ShodanRequest [[-Method] <string>] [-ResourceURI] <string> [[-UriFilter] <hashtable>]
- [[-Body] <Object>] [[-BodyType] <string>] [[-Api] <string>]
+ [[-Body] <Object>] [[-BodyType] <string>] [[-Api] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

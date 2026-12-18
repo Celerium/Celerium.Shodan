@@ -21,7 +21,7 @@ Deletes a notifier
 ### __AllParameterSets
 
 ```
-Remove-ShodanNotifier [-Id] <string> [-WhatIf] [-Confirm]
+Remove-ShodanNotifier [-Id] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

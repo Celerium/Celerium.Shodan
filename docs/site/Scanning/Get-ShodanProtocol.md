@@ -21,7 +21,7 @@ Gets all the protocols that can be used when performing on-demand Internet scans
 ### Index (Default)
 
 ```
-Get-ShodanProtocol
+Get-ShodanProtocol [<CommonParameters>]
 ```
 
 ## ALIASES

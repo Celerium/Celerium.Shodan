@@ -21,7 +21,7 @@ Gets the information about the Shodan account linked to the API key
 ### Index (Default)
 
 ```
-Get-ShodanAccountProfile
+Get-ShodanAccountProfile [<CommonParameters>]
 ```
 
 ## ALIASES

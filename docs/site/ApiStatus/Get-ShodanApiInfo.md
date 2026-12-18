@@ -21,7 +21,7 @@ Gets the API plan information of the API key
 ### Index (Default)
 
 ```
-Get-ShodanApiInfo
+Get-ShodanApiInfo [<CommonParameters>]
 ```
 
 ## ALIASES

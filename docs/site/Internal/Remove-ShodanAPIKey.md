@@ -21,7 +21,7 @@ Removes the Shodan API key from the global variable
 ### Destroy (Default)
 
 ```
-Remove-ShodanAPIKey [-WhatIf] [-Confirm]
+Remove-ShodanAPIKey [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

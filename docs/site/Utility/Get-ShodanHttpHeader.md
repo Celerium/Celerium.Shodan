@@ -21,7 +21,7 @@ Gets the HTTP headers that your client sends when connecting to a webserver
 ### Index (Default)
 
 ```
-Get-ShodanHttpHeader
+Get-ShodanHttpHeader [<CommonParameters>]
 ```
 
 ## ALIASES

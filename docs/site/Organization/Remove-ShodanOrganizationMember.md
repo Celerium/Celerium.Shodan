@@ -21,7 +21,7 @@ Removes a member from the Shodan organization
 ### Remove (Default)
 
 ```
-Remove-ShodanOrganizationMember [-User] <string> [-WhatIf] [-Confirm]
+Remove-ShodanOrganizationMember [-User] <string> [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Gets the list of files that are available for download from a dataset
 ### Index (Default)
 
 ```
-Get-ShodanDatasetFile [-Dataset] <string>
+Get-ShodanDatasetFile [-Dataset] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

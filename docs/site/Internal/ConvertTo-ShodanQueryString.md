@@ -21,7 +21,7 @@ Converts uri filter parameters into a url encoded query string
 ### __AllParameterSets
 
 ```
-ConvertTo-ShodanQueryString [[-UriFilter] <hashtable>]
+ConvertTo-ShodanQueryString [[-UriFilter] <hashtable>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Removes the Shodan base URI global variable
 ### Destroy (Default)
 
 ```
-Remove-ShodanBaseURI [[-Api] <string>] [-WhatIf] [-Confirm]
+Remove-ShodanBaseURI [[-Api] <string>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

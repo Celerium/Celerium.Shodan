@@ -22,7 +22,7 @@ Stops ignoring a service for a trigger of a network alert
 
 ```
 Remove-ShodanAlertIgnoredService [-Id] <string> [-Trigger] <string> [-Service] <string> [-WhatIf]
- [-Confirm]
+ [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

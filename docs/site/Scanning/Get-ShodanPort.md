@@ -21,7 +21,7 @@ Gets all the ports that Shodan is crawling on the Internet
 ### Index (Default)
 
 ```
-Get-ShodanPort
+Get-ShodanPort [<CommonParameters>]
 ```
 
 ## ALIASES
