@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project documentation
+    url: https://celerium.github.io/Celerium.Shodan/
+    about: Browse the project's guides and reference documentation
+  - name: Shodan REST API documentation
+    url: https://developer.shodan.io/api
+    about: Browse the Shodan REST API documentation
+  - name: Shodan InternetDB documentation
+    url: https://internetdb.shodan.io
+    about: Browse the Shodan InternetDB API documentation
+  - name: Website
+    url: https://celerium.org
+    about: Check my website
