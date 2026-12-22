@@ -1,14 +1,14 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Project documentation
+  - name: 📖 Project documentation
     url: https://celerium.github.io/Celerium.Shodan/
-    about: Browse the project's guides and reference documentation
-  - name: Shodan REST API documentation
+    about: Guides & the help for every command of Celerium.Shodan
+  - name: 🔌 Shodan REST API documentation
     url: https://developer.shodan.io/api
-    about: Browse the Shodan REST API documentation
-  - name: Shodan InternetDB documentation
+    about: The documentation of the API or tool that Celerium.Shodan uses
+  - name: 🔌 Shodan InternetDB documentation
     url: https://internetdb.shodan.io
-    about: Browse the Shodan InternetDB API documentation
-  - name: Website
+    about: The documentation of the API or tool that Celerium.Shodan uses
+  - name: 🌐 Celerium website
     url: https://celerium.org
-    about: Check my website
+    about: More PowerShell modules & projects by Celerium
