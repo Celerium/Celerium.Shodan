@@ -72,7 +72,7 @@ BeforeDiscovery {
         $Row
     }
 
-    $FunctionRows       = @($Implemented | Group-Object { $_.functionName } | ForEach-Object { @{ functionName = $_.Name; isWrite = $_.Group[0].isWrite } })
+    $FunctionRows       = @($Implemented | Group-Object { $_.functionName } | ForEach-Object { @{ FunctionName = $_.Name; IsWrite = $_.Group[0].isWrite } })
 
 }
 
@@ -189,51 +189,51 @@ Describe "Testing the [ $BuildTarget ] public functions of [ $ModuleName ] with 
 
     }
 
-    Context "[ <functionName> ] shouldProcess support" -ForEach $FunctionRows {
+    Context "[ <FunctionName> ] shouldProcess support" -ForEach $FunctionRows {
 
-        It "[ <functionName> ] supports ShouldProcess with a High confirm impact" -Skip:(-not $isWrite) {
-            $Metadata = [System.Management.Automation.CommandMetadata]::new((Get-Command -Name $functionName -Module $ModuleName))
+        It "[ <FunctionName> ] supports ShouldProcess with a High confirm impact" -Skip:(-not $IsWrite) {
+            $Metadata = [System.Management.Automation.CommandMetadata]::new((Get-Command -Name $FunctionName -Module $ModuleName))
             $Metadata.SupportsShouldProcess | Should -BeTrue
             $Metadata.ConfirmImpact | Should -Be 'High'
         }
 
-        It "[ <functionName> ] does not support ShouldProcess" -Skip:$isWrite {
-            $Metadata = [System.Management.Automation.CommandMetadata]::new((Get-Command -Name $functionName -Module $ModuleName))
+        It "[ <FunctionName> ] does not support ShouldProcess" -Skip:$IsWrite {
+            $Metadata = [System.Management.Automation.CommandMetadata]::new((Get-Command -Name $FunctionName -Module $ModuleName))
             $Metadata.SupportsShouldProcess | Should -BeFalse
         }
-        It "[ <functionName> ] does not have -Raw, -AllResults, or paging parameters" {
-            $Parameters = (Get-Command -Name $functionName -Module $ModuleName).Parameters.Keys
+        It "[ <FunctionName> ] does not have -Raw, -AllResults, or paging parameters" {
+            $Parameters = (Get-Command -Name $FunctionName -Module $ModuleName).Parameters.Keys
             foreach ($Name in 'Raw', 'AllResults', 'PageNumber', 'PageSize', 'Headers', 'Data') { $Parameters | Should -Not -Contain $Name }
         }
 
     }
 
-    Context "[ <functionName> ] <httpMethod> <endpointUri>" -ForEach $Implemented {
+    Context "[ <FunctionName> ] <HttpMethod> <endpointUri>" -ForEach $Implemented {
 
-        It "[ <functionName> ] is exported by the module" {
-            Get-Command -Name $functionName -Module $ModuleName -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        It "[ <FunctionName> ] is exported by the module" {
+            Get-Command -Name $FunctionName -Module $ModuleName -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
         }
 
-        It "[ <functionName> ] sends a single [ <httpMethod> ] request to the expected path" {
-            $Command    = Get-Command -Name $functionName -Module $ModuleName
-            $Parameters = Get-TestParameterSet -Command $Command -ParameterSetName $parameterSet
-            if ($isWrite) { $Parameters.Confirm = $false }
+        It "[ <FunctionName> ] sends a single [ <HttpMethod> ] request to the expected path" {
+            $Command    = Get-Command -Name $FunctionName -Module $ModuleName
+            $Parameters = Get-TestParameterSet -Command $Command -ParameterSetName $ParameterSet
+            if ($IsWrite) { $Parameters.Confirm = $false }
 
-            & $functionName @Parameters > $null
+            & $FunctionName @Parameters > $null
 
             Should -Invoke Invoke-ShodanRequest -ModuleName $ModuleName -Times 1 -Exactly -ParameterFilter {
-                $Method -eq $httpMethod -and $ResourceURI -match $pathPattern -and $ResourceURI -notmatch '[{}]'
+                $Method -eq $HttpMethod -and $ResourceURI -match $PathPattern -and $ResourceURI -notmatch '[{}]'
             }
         }
 
-        It "[ <functionName> ] uses the expected API (InternetDB only for the InternetDB endpoint)" {
-            $Command    = Get-Command -Name $functionName -Module $ModuleName
-            $Parameters = Get-TestParameterSet -Command $Command -ParameterSetName $parameterSet
-            if ($isWrite) { $Parameters.Confirm = $false }
+        It "[ <FunctionName> ] uses the expected API (InternetDB only for the InternetDB endpoint)" {
+            $Command    = Get-Command -Name $FunctionName -Module $ModuleName
+            $Parameters = Get-TestParameterSet -Command $Command -ParameterSetName $ParameterSet
+            if ($IsWrite) { $Parameters.Confirm = $false }
 
-            & $functionName @Parameters > $null
+            & $FunctionName @Parameters > $null
 
-            if ($isInternetDB) {
+            if ($IsInternetDB) {
                 Should -Invoke Invoke-ShodanRequest -ModuleName $ModuleName -Times 1 -Exactly -ParameterFilter { $Api -eq 'InternetDB' }
             }
             else {
@@ -241,33 +241,33 @@ Describe "Testing the [ $BuildTarget ] public functions of [ $ModuleName ] with 
             }
         }
 
-        It "[ <functionName> ] sends every query parameter of the spec & nothing else" -Skip:($null -eq $expectedQuery) {
-            $Command    = Get-Command -Name $functionName -Module $ModuleName
-            $Parameters = Get-TestParameterSet -Command $Command -ParameterSetName $parameterSet -All -IncludeSwitch
-            if ($isWrite) { $Parameters.Confirm = $false }
+        It "[ <FunctionName> ] sends every query parameter of the spec & nothing else" -Skip:($null -eq $ExpectedQuery) {
+            $Command    = Get-Command -Name $FunctionName -Module $ModuleName
+            $Parameters = Get-TestParameterSet -Command $Command -ParameterSetName $ParameterSet -All -IncludeSwitch
+            if ($IsWrite) { $Parameters.Confirm = $false }
 
-            & $functionName @Parameters > $null
+            & $FunctionName @Parameters > $null
 
             Should -Invoke Invoke-ShodanRequest -ModuleName $ModuleName -Times 1 -Exactly -ParameterFilter {
-                ((@($UriFilter.Keys) | Sort-Object) -join ',') -eq $expectedQuery
+                ((@($UriFilter.Keys) | Sort-Object) -join ',') -eq $ExpectedQuery
             }
         }
 
-        It "[ <functionName> ] never sends the key query parameter" {
-            $Command    = Get-Command -Name $functionName -Module $ModuleName
-            $Parameters = Get-TestParameterSet -Command $Command -ParameterSetName $parameterSet -All -IncludeSwitch
-            if ($isWrite) { $Parameters.Confirm = $false }
+        It "[ <FunctionName> ] never sends the key query parameter" {
+            $Command    = Get-Command -Name $FunctionName -Module $ModuleName
+            $Parameters = Get-TestParameterSet -Command $Command -ParameterSetName $ParameterSet -All -IncludeSwitch
+            if ($IsWrite) { $Parameters.Confirm = $false }
 
-            & $functionName @Parameters > $null
+            & $FunctionName @Parameters > $null
 
             Should -Invoke Invoke-ShodanRequest -ModuleName $ModuleName -Times 0 -Exactly -ParameterFilter { @($UriFilter.Keys) -contains 'key' }
         }
 
-        It "[ <functionName> ] does not send anything with -WhatIf" -Skip:(-not $isWrite) {
-            $Command    = Get-Command -Name $functionName -Module $ModuleName
-            $Parameters = Get-TestParameterSet -Command $Command -ParameterSetName $parameterSet
+        It "[ <FunctionName> ] does not send anything with -WhatIf" -Skip:(-not $IsWrite) {
+            $Command    = Get-Command -Name $FunctionName -Module $ModuleName
+            $Parameters = Get-TestParameterSet -Command $Command -ParameterSetName $ParameterSet
 
-            & $functionName @Parameters -WhatIf *> $null
+            & $FunctionName @Parameters -WhatIf *> $null
 
             Should -Invoke Invoke-ShodanRequest -ModuleName $ModuleName -Times 0 -Exactly
         }

@@ -1,4 +1,4 @@
-name: API spec check
+name: APISpec
 
 # Compares the newest committed official Shodan OpenAPI specs with the online specs
 #   REST        docs/Shodan-<version>.json      https://developer.shodan.io/api/openapi.json

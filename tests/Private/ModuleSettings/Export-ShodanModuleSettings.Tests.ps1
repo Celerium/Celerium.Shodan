@@ -402,6 +402,32 @@ Describe "Testing the module settings functions with [ $PesterTestName ]" -Tag @
             Get-ShodanBaseURI               | Should -Be 'https://api.shodan.io'
         }
 
+        It "Does not remove the folder or call the variable removal functions with -WhatIf & -AndVariables" {
+            $WhatIfPath = Join-Path -Path $TestDrive -ChildPath 'WhatIfSettings'
+            New-Item -Path $WhatIfPath -ItemType Directory -Force > $null
+            Mock Remove-ShodanAPIKey -ModuleName $ModuleName { }
+            Mock Remove-ShodanBaseURI -ModuleName $ModuleName { }
+
+            Remove-ShodanModuleSettings -ShodanConfigPath $WhatIfPath -AndVariables -WhatIf *> $null
+
+            $WhatIfPath | Should -Exist
+            Should -Invoke Remove-ShodanAPIKey -ModuleName $ModuleName -Times 0 -Exactly
+            Should -Invoke Remove-ShodanBaseURI -ModuleName $ModuleName -Times 0 -Exactly
+        }
+
+        It "Removes the folder & calls the variable removal functions with -AndVariables" {
+            $RemovePath = Join-Path -Path $TestDrive -ChildPath 'RemoveSettings'
+            New-Item -Path $RemovePath -ItemType Directory -Force > $null
+            Mock Remove-ShodanAPIKey -ModuleName $ModuleName { }
+            Mock Remove-ShodanBaseURI -ModuleName $ModuleName { }
+
+            Remove-ShodanModuleSettings -ShodanConfigPath $RemovePath -AndVariables | Out-Null
+
+            $RemovePath | Should -Not -Exist
+            Should -Invoke Remove-ShodanAPIKey -ModuleName $ModuleName -Times 1 -Exactly
+            Should -Invoke Remove-ShodanBaseURI -ModuleName $ModuleName -Times 2 -Exactly
+        }
+
         It "Warns when there is no configuration folder" {
             Remove-ShodanModuleSettings -ShodanConfigPath $ConfigPath > $null
             Remove-ShodanModuleSettings -ShodanConfigPath $ConfigPath -WarningVariable RemoveWarning -WarningAction SilentlyContinue

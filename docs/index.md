@@ -255,6 +255,7 @@ The module is built from the files in this repository with the scripts in the [b
 |Get-ShodanSpec.ps1                |Downloads the official online Shodan OpenAPI specs to the `docs` folder                           |
 |Compare-ShodanSpec.ps1            |Compares a local spec with the official online spec & reports the changes                         |
 |Update-CeleriumModuleManifest.ps1 |Synchronizes the module manifest with the private & public function files                         |
+|New-Command.ps1                   |Scaffolds a new public or private function with its help & manifest entries                       |
 |Invoke-ModuleBuild.ps1            |Builds the module into `build/Celerium.Shodan/<version>`                                          |
 |Invoke-PesterTests.ps1            |Runs the Pester tests against the source or built module                                          |
 |Invoke-HelpContent.ps1            |Regenerates the GitHub pages documentation in `docs`                                              |

@@ -61,15 +61,21 @@ function Remove-ShodanModuleSettings {
 
         if(Test-Path $ShodanConfigPath)  {
 
-            Remove-Item -Path $ShodanConfigPath -Recurse -Force -WhatIf:$WhatIfPreference
+            if ($PSCmdlet.ShouldProcess($ShodanConfigPath, 'Remove the Celerium.Shodan configuration folder')) {
 
-            If ($AndVariables) {
-                Remove-ShodanAPIKey
-                Remove-ShodanBaseURI -Api REST
-                Remove-ShodanBaseURI -Api InternetDB
-            }
+                try {
+                    Remove-Item -Path $ShodanConfigPath -Recurse -Force -ErrorAction Stop
+                }
+                catch {
+                    Write-Error "The Celerium.Shodan configuration folder could not be removed from [ $ShodanConfigPath ]: $($_.Exception.Message)"
+                    return
+                }
 
-            if ($WhatIfPreference -eq $false) {
+                if ($AndVariables) {
+                    Remove-ShodanAPIKey
+                    Remove-ShodanBaseURI -Api REST
+                    Remove-ShodanBaseURI -Api InternetDB
+                }
 
                 if (!(Test-Path $ShodanConfigPath)) {
                     Write-Output "The Celerium.Shodan configuration folder has been removed successfully from [ $ShodanConfigPath ]"

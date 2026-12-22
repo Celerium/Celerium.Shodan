@@ -4,13 +4,16 @@ name: Release
 #   - Push a v<ModuleVersion> tag (such as v1.0.0) to build, test, publish the module to the PowerShell Gallery
 #     & create the GitHub release (the release has the zip & nupkg attached for offline installs).
 #     The tag has to match the ModuleVersion of the manifest
+#   - A push to main is a dry run (builds, tests, & creates the zip & nupkg without publishing)
 #   - Run the workflow manually to test the release. A dry run (the default) builds, tests, & creates
 #     the zip & nupkg, uploads them as workflow artifacts, & does not publish or create a release
 # Add the PowerShell Gallery API key as the PSGALLERY_API_KEY repository secret, it is only passed to the
 # step that publishes the package
+# The ChangeLog workflow runs after this workflow completes successfully
 
 on:
   push:
+    branches: [ "main" ]
     tags: [ 'v*' ]
   workflow_dispatch:
     inputs:
@@ -33,8 +36,8 @@ jobs:
     permissions:
       contents: write
     env:
-      # inputs.dry_run is empty when a tag is pushed, a tag push is never a dry run
-      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      # A push to main is always a dry run, a tag push is never a dry run (inputs.dry_run is empty for push events)
+      DRY_RUN: ${{ (github.event_name == 'push' && github.ref_type == 'branch') || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
     defaults:
       run:
         shell: pwsh
@@ -108,13 +111,3 @@ jobs:
           if ($Assets.Count -ne 2) { throw "Expected a zip & a nupkg in ./build/Release, found [ $($Assets.Count) ] files" }
 
           gh release create $Tag @Assets --target (git rev-parse HEAD) --title $Tag --generate-notes
-
-  changelog:
-    name: Update the changelog
-    needs: release
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
-    uses: ./.github/workflows/changelog.yml
-    with:
-      tag: ${{ needs.release.outputs.tag }}
-    permissions:
-      contents: write
